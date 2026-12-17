@@ -5,183 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hisar Europe</title>
 
+<meta name="description" content="Hisar Europe Travel GmbH – Umre, Hac, banka bilgileri ve iletişim">
+<meta name="theme-color" content="#003060">
+<meta property="og:title" content="Hisar Europe Travel">
+<meta property="og:description" content="Umrah · Hajj · Zahlungsinformationen · Kontakt">
+<meta property="og:image" content="https://hisareurope.github.io/logo.png">
+<meta property="og:url" content="https://hisareurope.github.io/">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* GLOBAL */
+:root{--navy:#003060;--blue:#1e429b;--teal:#1ebcb1;--accent:#1f7a5c;--bg:#eef2f7;--text:#0f1f33;--muted:#5b6b80;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{
-  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background:#f5f5f7;
-  color:#1c1c1e;
-  line-height:1.5;
-  text-align:center;
-}
+body{font-family:"Poppins",-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;text-align:left;-webkit-tap-highlight-color:transparent;}
 
 /* HEADER */
-.header{
-  position:sticky;
-  top:0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#ffffffcc;
-  backdrop-filter:blur(10px);
-  padding:12px 20px;
-  border-bottom:1px solid #ddd;
-  z-index:1000;
-}
-.header-left, .header-center, .header-right {
-  display:flex; align-items:center;
-}
-.header-left { min-width:48px; } 
-.header-center{flex:1; justify-content:center; gap:8px; transition:all 0.3s;}
-.header-logo{width:48px;height:48px;border-radius:50%;border:1px solid #ddd;}
-.header-title{font-weight:600;font-size:20px;}
-.language-switcher select{
-  padding:8px 12px;border-radius:12px;border:1px solid #ddd;font-weight:600;
-  background:#fff; cursor:pointer;
-}
+.header{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--navy);padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));box-shadow:0 2px 12px rgba(0,48,96,.25);}
+.header-left{min-width:0;}
+.header-center{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.header-logo{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;flex-shrink:0;}
+.header-title{color:#fff;font-weight:700;font-size:18px;letter-spacing:.3px;white-space:nowrap;}
+.header-title small{display:block;font-weight:500;font-size:11px;letter-spacing:2px;color:var(--accent);margin-top:-4px;}
+.language-switcher{position:relative;}
+.lang-current{display:flex;align-items:center;gap:8px;font-family:inherit;font-weight:600;font-size:15px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;}
+.lang-current::after{content:"";border:5px solid transparent;border-top-color:#fff;margin-top:5px;}
+.flag{display:inline-flex;width:24px;height:16px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex-shrink:0;}
+.flag svg{width:100%;height:100%;display:block;}
+.lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,30,60,.25);padding:6px;min-width:190px;}
+.lang-menu.open{display:block;}
+.lang-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:none;background:none;font-family:inherit;font-size:16px;font-weight:600;color:var(--navy);border-radius:10px;cursor:pointer;text-align:left;}
+.lang-menu button small{font-weight:400;color:var(--muted);font-size:14px;}
+.lang-menu button.active{background:var(--bg);}
+.faq-back{font-size:26px;cursor:pointer;color:#fff;}
 
 /* LAYOUT */
-.container{
-  display:flex;flex-direction:column;gap:24px;
-  padding:60px 16px 40px;
-  transition:all 0.3s;
-}
-.card{
-  background:#fff;
-  padding:32px 28px;
-  border-radius:24px;
-  box-shadow:0 8px 30px rgba(0,0,0,0.08);
-  transition:transform 0.25s ease, box-shadow 0.25s ease;
-  max-width:450px;
-  width:100%;
-  margin:0 auto;
-  text-align:center;
-}
-.card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 12px 40px rgba(0,0,0,0.12);
-}
-
-/* CARD COLOR THEMES */
-.card-review{background:linear-gradient(135deg,#ffffff 0%,#eef7ff 100%);}
-.card-umrah{background:linear-gradient(135deg,#ffffff 0%,#e9fbfb 100%);}
-.card-hajj{background:linear-gradient(135deg,#ffffff 0%,#fff7e6 100%);}
-.card-bank{background:linear-gradient(135deg,#ffffff 0%,#f2f4f7 100%);}
-.card-video{background:linear-gradient(135deg,#ffffff 0%,#f1efff 100%);}
-.card-website{background:linear-gradient(135deg,#ffffff 0%,#eaf2ff 100%);}
-.card-faq{background:linear-gradient(135deg,#ffffff 0%,#edf6f2 100%);}
-.card-social{background:linear-gradient(135deg,#ffffff 0%,#f7f3ff 100%) !important;}
-.card h2{margin-bottom:12px;color:#1c1c1e;font-weight:600;font-size:22px}
-.card p{margin-bottom:16px;color:#3c3c43;font-size:16px}
+.container{display:flex;flex-direction:column;gap:14px;padding:18px 14px 32px;max-width:520px;margin:0 auto;}
+.card{background:#fff;padding:22px 20px;border-radius:18px;box-shadow:0 4px 18px rgba(0,48,96,.08);border-left:5px solid var(--navy);width:100%;}
+.card-review,.card-social{border-left-color:var(--accent);}
+.card-umrah{border-left-color:var(--accent);}
+.card-umrah h2{font-size:22px;}
+.card h2{margin-bottom:6px;color:var(--navy);font-weight:700;font-size:20px;line-height:1.3;}
+.card p{margin-bottom:12px;color:var(--muted);font-size:15px;}
 
 /* BUTTONS */
-a.button{
-  display:block;width:100%;
-  margin:10px 0;padding:16px;
-  border-radius:20px;
-  font-size:17px;font-weight:600;
-  text-align:center;color:#fff;
-  background:#007aff;
-  box-shadow:0 6px 15px rgba(0,122,255,0.3);
-  transition:all 0.25s ease;
-  text-decoration:none;
-}
-a.button:hover{
-  transform:translateY(-2px);
-  background:#00a6c8;
-  box-shadow:0 10px 25px rgba(0,166,200,0.35);
-}
-.copy-button{
-  margin-top:14px;padding:14px;width:100%;
-  border-radius:18px;border:none;
-  background:#007aff;color:#fff;font-weight:600;cursor:pointer;
-  transition:all 0.25s ease;
-}
-.copy-button:hover{transform:translateY(-1px);background:#00a6c8;box-shadow:0 8px 18px rgba(0,166,200,0.30);}
-.copy-success{display:none;margin-top:10px;color:#34c759;font-weight:600}
+a.button,.copy-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;
+  margin:8px 0 0;padding:14px 16px;border-radius:14px;border:none;font-family:inherit;font-size:17px;font-weight:600;
+  text-align:center;color:#fff;background:var(--navy);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s;}
+a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);}
+.card-review a.button{background:var(--accent);}
+.copy-button{background:var(--accent);font-size:18px;}
+.copy-success{display:none;margin-top:10px;color:#0e8f6e;font-weight:600;text-align:center;}
+.bank-img{display:block;width:100%;height:auto;border-radius:12px;margin-top:6px;}
+@media (hover:hover){a.button:hover,.copy-button:hover{background:var(--blue);}}
 
 /* SOCIALS */
-.socials{
-  margin-top:16px;display:flex;gap:20px;justify-content:center;
-}
-.social-icon{
-  width:60px;height:60px;border-radius:50%;
-  background:#fff;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 24px rgba(0,0,0,0.12);
-  transition:transform 0.25s ease, box-shadow 0.25s ease;
-}
-.social-icon:hover{
-  transform:translateY(-2px);
-  box-shadow:0 12px 36px rgba(0,0,0,0.15);
-}
+.card-social p{text-align:center;}
+.socials{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.social-icon{width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid #e3e9f1;box-shadow:0 4px 12px rgba(0,48,96,.10);}
 .social-icon svg{width:28px;height:28px}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:4px 0 8px;}
+.footer a{color:var(--navy);font-weight:600;text-decoration:none;}
 
 /* VIDEO MODAL */
-#videoModal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.75);
-  z-index: 2000;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-#videoModal.active { display: flex; }
-#videoModal .box {
-  max-width: 90%;
-  width: 800px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-}
-#videoModal iframe {
-  width: 100%;
-  height: 450px;
-  border: none;
-  display: block;
-  border-radius: 12px;
-  background: #000;
-}
-#videoModal .close-button {
-  margin-top: 16px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.8);
-  color: #fff;
-  font-size: 28px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  transition: all 0.25s ease;
-}
-#videoModal .close-button:hover {
-  background: rgba(0,0,0,1);
-  transform: scale(1.1);
-}
+#videoModal{display:none;position:fixed;inset:0;background:rgba(0,20,40,.85);z-index:2000;flex-direction:column;align-items:center;justify-content:center;padding:16px;}
+#videoModal.active{display:flex;}
+#videoModal .box{width:100%;max-width:800px;border-radius:12px;overflow:hidden;}
+#videoModal iframe{width:100%;aspect-ratio:16/9;height:auto;border:none;display:block;background:#000;}
+#videoModal .close-button{margin-top:16px;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--navy);font-size:28px;font-weight:700;border:none;cursor:pointer;}
 
 /* FAQ */
-.faq-item{
-  text-align:left;
-  border-top:1px solid #e5e5ea;
-  padding:14px 0;
-  cursor:pointer;
-}
-.faq-item p{
-  display:none;margin-top:8px;color:#3c3c43;font-size:15px;
-}
-.faq-back {
-  font-size:28px;
-  cursor:pointer;
-  color:#007aff;
-}
+.faq-item{text-align:left;border-top:1px solid #e5e9f0;padding:14px 0;cursor:pointer;}
+.faq-item p{display:none;margin-top:8px;color:var(--muted);font-size:15px;}
 </style>
 </head>
 
@@ -193,18 +90,13 @@ a.button:hover{
     <span class="faq-back" onclick="backToHome()">←</span>
   </div>
   <div class="header-center" id="headerCenter">
-    <img src="logo.png" class="header-logo">
-    <div class="header-title">Hisar Europe</div>
+    <img src="logo.png" class="header-logo" alt="Hisar Europe">
+    <div class="header-title">HISAR EUROPE</div>
   </div>
   <div class="header-right">
-    <div class="language-switcher">
-      <select onchange="setLanguage(this.value)">
-        <option value="tr">🇹🇷 TR</option>
-        <option value="de">🇩🇪 DE</option>
-        <option value="fr">🇫🇷 FR</option>
-        <option value="nl">🇳🇱 NL</option>
-        <option value="en">🇬🇧 EN</option>
-      </select>
+    <div class="language-switcher" id="langSwitcher">
+      <button type="button" class="lang-current" id="langCurrent" onclick="toggleLangMenu(event)" aria-haspopup="listbox"></button>
+      <div class="lang-menu" id="langMenu" role="listbox"><button type="button" role="option" data-lang="tr" onclick="pickLang('tr')"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><polygon points="14.80,10.00 16.43,9.44 16.46,7.72 17.49,9.10 19.14,8.59 18.15,10.00 19.14,11.41 17.49,10.90 16.46,12.28 16.43,10.56" fill="#fff"/></svg></span>TR<small>Türkçe</small></button><button type="button" role="option" data-lang="de" onclick="pickLang('de')"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFCE00"/><rect width="30" height="13.34" fill="#DD0000"/><rect width="30" height="6.67" fill="#000"/></svg></span>DE<small>Deutsch</small></button><button type="button" role="option" data-lang="fr" onclick="pickLang('fr')"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#EF4135"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#0055A4"/></svg></span>FR<small>Français</small></button><button type="button" role="option" data-lang="nl" onclick="pickLang('nl')"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#21468B"/><rect width="30" height="13.34" fill="#fff"/><rect width="30" height="6.67" fill="#AE1C28"/></svg></span>NL<small>Nederlands</small></button><button type="button" role="option" data-lang="en" onclick="pickLang('en')"><span class="flag"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="60" height="40" fill="#012169"/><path d="M0,0L60,40M60,0L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0L60,40M60,0L0,40" stroke="#C8102E" stroke-width="3"/><path d="M30,0V40M0,20H60" stroke="#fff" stroke-width="12"/><path d="M30,0V40M0,20H60" stroke="#C8102E" stroke-width="7"/></svg></span>EN<small>English</small></button></div>
     </div>
   </div>
 </div>
@@ -212,11 +104,11 @@ a.button:hover{
 <!-- STARTSEITE -->
 <div class="container home" id="homeView">
 
-<div class="card card-review">
-<h2 data-i18n="review_title"></h2>
-<p data-i18n="review_text"></p>
-<a class="button" href="#" onclick="openGoogleMaps(event)">
-⭐ <span data-i18n="review_button"></span>
+<div class="card card-umrah">
+<h2 data-i18n="umrah_title"></h2>
+<p data-i18n="umrah_text"></p>
+<a id="umrahLink" class="button" href="https://hisareurope.com/tours?categories=01886c96-c36e-721b-91aa-23f08796c74e" target="_blank">
+<span data-i18n="umrah_button"></span>
 </a>
 </div>
 
@@ -230,14 +122,9 @@ a.button:hover{
 
 <div class="card card-bank">
 <h2 data-i18n="bank_title"></h2>
-<a class="button" href="#" onclick="toggleBank();return false;">
-<span data-i18n="bank_button"></span>
-</a>
-<div id="bankContent" class="bank-content" style="display:none;">
-<img id="bankImg" src="odeme-de.png" alt="Zahlungsinformationen" style="width:100%;border-radius:12px;margin-bottom:12px;">
-<button class="copy-button" onclick="copyIBAN()" data-i18n="copy_iban"></button>
+<img id="bankImg" class="bank-img" src="odeme-de.png" alt="Hisar Europe – IBAN / QR" width="1200" height="800">
+<button class="copy-button" onclick="copyIBAN()"><span data-i18n="copy_iban"></span></button>
 <div id="copySuccess" class="copy-success" data-i18n="copy_success">✓ kopiert</div>
-</div>
 </div>
 
 <div class="card card-video">
@@ -256,6 +143,14 @@ a.button:hover{
 </a>
 </div>
 
+<div class="card card-review">
+<h2 data-i18n="review_title"></h2>
+<p data-i18n="review_text"></p>
+<a class="button" href="#" onclick="openGoogleMaps(event)">
+⭐ <span data-i18n="review_button"></span>
+</a>
+</div>
+
 <div class="card card-faq">
 <h2 data-i18n="faq_title"></h2>
 <p data-i18n="faq_text"></p>
@@ -263,7 +158,7 @@ a.button:hover{
 </div>
 
 
-<div class="card card-social" style="background:#f9f9f9;">
+<div class="card card-social">
 <p style="margin-bottom:16px;" data-i18n="social_prompt"></p>
 <div class="socials">
   <a id="instagramLink" class="social-icon" href="https://www.instagram.com/hisareurope_de/" target="_blank">
@@ -298,6 +193,7 @@ a.button:hover{
 </div>
 </div>
 
+<div class="footer">© Hisar Europe Travel GmbH · <a href="https://hisareurope.com/" target="_blank">hisareurope.com</a></div>
 </div> <!-- END homeView -->
 
 <!-- VIDEO MODAL -->
@@ -353,31 +249,31 @@ function openGoogleMaps(e){
 
 /* TRANSLATIONS */
 const translations={
-  de:{review_title:"Jetzt bewerten",review_text:"Teilen Sie Ihre Erfahrung mit Hisar Europe und helfen Sie neuen Gästen bei ihrer Entscheidung",review_button:"Google-Bewertung abgeben",umrah_title:"Umra-Tour reservieren",umrah_text:"Jetzt online buchen",umrah_button:"Jetzt reservieren",hajj_title:"Hadsch 2027 Voranmeldeformular",hajj_text:"Erstellen Sie eine Voranmeldung für Kontingente und detaillierte Informationen",hajj_button:"Jetzt anmelden",bank_title:"Bankverbindung",bank_button:"Bankverbindung anzeigen",video_title:"Reisepass-Informationen",video_text:"Bereiten Sie Ihre Passdaten für die Anmeldung korrekt vor",video_button:"Anleitung ansehen",faq_title:"FAQ",faq_text:"Häufig gestellte Fragen",faq_button:"Zum FAQ",faq_q1:"Wie melde ich mich an?",faq_a1:"Über die Anmeldeformulare auf der Startseite.",faq_q2:"Wann beginnt die Reise?",faq_a2:"Die Termine werden nach Anmeldung bekanntgegeben.",website_title:"Unsere offizielle Website",website_text:"Entdecken Sie alle unsere Umra-, Hadsch- und Kulturreisen.",website_button:"Website öffnen",copy_success:"✓ kopiert",copy_iban:"IBAN kopieren",social_prompt:"Besuchen Sie uns auch auf unseren Kanälen"},
-  tr:{review_title:"Bizi Değerlendirin",review_text:"Hisar Europe ile yaşadığınız deneyimi bizimle paylaşarak yeni misafirlerimize yardımcı olabilirsiniz",review_button:"Google Yorumu Bırak",umrah_title:"Umre Turları",umrah_text:"Online Rezervasyon",umrah_button:"Rezervasyon Yap",hajj_title:"Hac 2027 Ön Kayıt Formu",hajj_text:"Kontenjan ve detaylı bilgi için ön kayıt oluşturun",hajj_button:"Kayıt Ol",bank_title:"Banka Bilgileri",bank_button:"Banka Bilgilerini Göster",video_title:"Pasaport Bilgisi Rehberi",video_text:"Kayıt işlemi için pasaport bilgilerinizi doğru şekilde hazırlayın.",video_button:"Rehberi İzle",faq_title:"SSS",faq_text:"Sıkça Sorulan Sorular",faq_button:"SSS'ye Git",faq_q1:"Nasıl kayıt olabilirim?",faq_a1:"Ana sayfadaki kayıt formlarını kullanarak.",faq_q2:"Seyahat ne zaman başlıyor?",faq_a2:"Tarihleri kayıt sonrası öğrenebilirsiniz.",website_title:"Resmî Web Sitemiz",website_text:"Umre, Hac ve kültür turlarımızı inceleyebilirsiniz.",website_button:"Web Sitesini Aç",copy_success:"✓ Kopyalandı",copy_iban:"IBAN’ı Kopyala",social_prompt:"Kanallarımızda da bizi ziyaret edin"},
-  en:{review_title:"Leave a review",review_text:"Share your experience with Hisar Europe and help our future guests",review_button:"Leave Google review",umrah_title:"Book Umrah Tour",umrah_text:"Online Booking",umrah_button:"Book Now",hajj_title:"Hajj 2027 Pre-Registration Form",hajj_text:"Create a pre-registration for availability and detailed information",hajj_button:"Register Now",bank_title:"Bank Details",bank_button:"Show Bank Details",video_title:"Passport Information Guide",video_text:"Prepare your passport information correctly for the registration process.",video_button:"Watch the Guide",faq_title:"FAQ",faq_text:"Frequently Asked Questions",faq_button:"Go to FAQ",faq_q1:"How do I register?",faq_a1:"Via the registration forms on the homepage.",faq_q2:"When does the trip start?",faq_a2:"Dates are announced after registration.",website_title:"Our Official Website",website_text:"Explore all our Umrah, Hajj and cultural tours.",website_button:"Open Website",copy_success:"✓ Copied",copy_iban:"Copy IBAN",social_prompt:"Visit us also on our channels"},
-  fr:{review_title:"Votre Avis Nous Intéresse",review_text:"Partagez votre expérience avec Hisar Europe et aidez nos futurs voyageurs",review_button:"Laisser un Avis Google",umrah_title:"Voyages Omra",umrah_text:"Réservation en ligne",umrah_button:"Réserver Maintenant",hajj_title:"Formulaire de Préinscription Hajj 2027",hajj_text:"Créez une préinscription pour les disponibilités et les informations détaillées",hajj_button:"S'inscrire",bank_title:"Coordonnées Bancaires",bank_button:"Afficher les Coordonnées",video_title:"Guide des Informations du Passeport",video_text:"Préparez correctement les informations de votre passeport pour l’inscription.",video_button:"Voir le Guide",faq_title:"FAQ",faq_text:"Questions Fréquemment Posées",faq_button:"Aller à la FAQ",faq_q1:"Comment puis-je m’inscrire ?",faq_a1:"Via les formulaires d’inscription sur la page d’accueil.",faq_q2:"Quand commence le voyage ?",faq_a2:"Les dates sont communiquées après l’inscription.",website_title:"Notre Site Web Officiel",website_text:"Découvrez tous nos voyages Omra, Hajj et culturels.",website_button:"Ouvrir le Site Web",copy_success:"✓ Copié",copy_iban:"Copier l’IBAN",social_prompt:"Visitez également nos réseaux sociaux"},
-  nl:{review_title:"Beoordeel Ons",review_text:"Deel uw ervaring met Hisar Europe en help onze toekomstige gasten",review_button:"Google Review Achterlaten",umrah_title:"Umrah Reizen",umrah_text:"Online Reservering",umrah_button:"Nu Reserveren",hajj_title:"Hadj 2027 Voorinschrijfformulier",hajj_text:"Maak een voorinschrijving aan voor beschikbaarheid en gedetailleerde informatie",hajj_button:"Inschrijven",bank_title:"Bankgegevens",bank_button:"Bankgegevens Tonen",video_title:"Paspoortgegevens Gids",video_text:"Bereid uw paspoortgegevens correct voor voor de registratie.",video_button:"Gids Bekijken",faq_title:"FAQ",faq_text:"Veelgestelde Vragen",faq_button:"Naar FAQ",faq_q1:"Hoe kan ik mij inschrijven?",faq_a1:"Via de aanmeldformulieren op de startpagina.",faq_q2:"Wanneer begint de reis?",faq_a2:"De data worden na inschrijving bekendgemaakt.",website_title:"Onze Officiële Website",website_text:"Bekijk al onze Umrah-, Hadj- en cultuurreizen.",website_button:"Website Openen",copy_success:"✓ Gekopieerd",copy_iban:"IBAN Kopiëren",social_prompt:"Bezoek ons ook op onze kanalen"}
+  de:{review_title:"Jetzt Bewerten",review_text:"Teilen Sie Ihre Erfahrung Mit Hisar Europe Und Helfen Sie Neuen Gästen Bei Ihrer Entscheidung",review_button:"Google-Bewertung Abgeben",umrah_title:"Umra-Tour Reservieren",umrah_text:"Jetzt Online Buchen",umrah_button:"Jetzt Reservieren",hajj_title:"Hadsch 2027 Voranmeldeformular",hajj_text:"Erstellen Sie Eine Voranmeldung Für Kontingente Und Detaillierte Informationen",hajj_button:"Jetzt Anmelden",bank_title:"Bankverbindung",bank_button:"Bankverbindung Anzeigen",video_title:"Reisepass-Informationen",video_text:"Bereiten Sie Ihre Passdaten Für Die Anmeldung Korrekt Vor",video_button:"Anleitung Ansehen",faq_title:"FAQ",faq_text:"Häufig Gestellte Fragen",faq_button:"Zum FAQ",faq_q1:"Wie Melde Ich Mich An?",faq_a1:"Über Die Anmeldeformulare Auf Der Startseite.",faq_q2:"Wann Beginnt Die Reise?",faq_a2:"Die Termine Werden Nach Anmeldung Bekanntgegeben.",website_title:"Unsere Offizielle Website",website_text:"Entdecken Sie Alle Unsere Umra-, Hadsch- Und Kulturreisen.",website_button:"Website Öffnen",copy_success:"✓ Kopiert",copy_iban:"IBAN Kopieren",social_prompt:"Besuchen Sie Uns Auch Auf Unseren Kanälen"},
+  tr:{review_title:"Bizi Değerlendirin",review_text:"Hisar Europe İle Yaşadığınız Deneyimi Bizimle Paylaşarak Yeni Misafirlerimize Yardımcı Olabilirsiniz",review_button:"Google Yorumu Bırak",umrah_title:"Umre Turları",umrah_text:"Online Rezervasyon",umrah_button:"Rezervasyon Yap",hajj_title:"Hac 2027 Ön Kayıt Formu",hajj_text:"Kontenjan Ve Detaylı Bilgi İçin Ön Kayıt Oluşturun",hajj_button:"Kayıt Ol",bank_title:"Banka Bilgileri",bank_button:"Banka Bilgilerini Göster",video_title:"Pasaport Bilgisi Rehberi",video_text:"Kayıt İşlemi İçin Pasaport Bilgilerinizi Doğru Şekilde Hazırlayın.",video_button:"Rehberi İzle",faq_title:"SSS",faq_text:"Sıkça Sorulan Sorular",faq_button:"SSS'ye Git",faq_q1:"Nasıl Kayıt Olabilirim?",faq_a1:"Ana Sayfadaki Kayıt Formlarını Kullanarak.",faq_q2:"Seyahat Ne Zaman Başlıyor?",faq_a2:"Tarihleri Kayıt Sonrası Öğrenebilirsiniz.",website_title:"Resmî Web Sitemiz",website_text:"Umre, Hac Ve Kültür Turlarımızı İnceleyebilirsiniz.",website_button:"Web Sitesini Aç",copy_success:"✓ Kopyalandı",copy_iban:"IBAN’ı Kopyala",social_prompt:"Kanallarımızda Da Bizi Ziyaret Edin"},
+  en:{review_title:"Leave A Review",review_text:"Share Your Experience With Hisar Europe And Help Our Future Guests",review_button:"Leave Google Review",umrah_title:"Book Umrah Tour",umrah_text:"Online Booking",umrah_button:"Book Now",hajj_title:"Hajj 2027 Pre-Registration Form",hajj_text:"Create A Pre-registration For Availability And Detailed Information",hajj_button:"Register Now",bank_title:"Bank Details",bank_button:"Show Bank Details",video_title:"Passport Information Guide",video_text:"Prepare Your Passport Information Correctly For The Registration Process.",video_button:"Watch The Guide",faq_title:"FAQ",faq_text:"Frequently Asked Questions",faq_button:"Go To FAQ",faq_q1:"How Do I Register?",faq_a1:"Via The Registration Forms On The Homepage.",faq_q2:"When Does The Trip Start?",faq_a2:"Dates Are Announced After Registration.",website_title:"Our Official Website",website_text:"Explore All Our Umrah, Hajj And Cultural Tours.",website_button:"Open Website",copy_success:"✓ Copied",copy_iban:"Copy IBAN",social_prompt:"Visit Us Also On Our Channels"},
+  fr:{review_title:"Votre Avis Nous Intéresse",review_text:"Partagez Votre Expérience Avec Hisar Europe Et Aidez Nos Futurs Voyageurs",review_button:"Laisser Un Avis Google",umrah_title:"Voyages Omra",umrah_text:"Réservation En Ligne",umrah_button:"Réserver Maintenant",hajj_title:"Formulaire De Préinscription Hajj 2027",hajj_text:"Créez Une Préinscription Pour Les Disponibilités Et Les Informations Détaillées",hajj_button:"S'inscrire",bank_title:"Coordonnées Bancaires",bank_button:"Afficher Les Coordonnées",video_title:"Guide Des Informations Du Passeport",video_text:"Préparez Correctement Les Informations De Votre Passeport Pour L’inscription.",video_button:"Voir Le Guide",faq_title:"FAQ",faq_text:"Questions Fréquemment Posées",faq_button:"Aller À La FAQ",faq_q1:"Comment Puis-je M’inscrire ?",faq_a1:"Via Les Formulaires D’inscription Sur La Page D’accueil.",faq_q2:"Quand Commence Le Voyage ?",faq_a2:"Les Dates Sont Communiquées Après L’inscription.",website_title:"Notre Site Web Officiel",website_text:"Découvrez Tous Nos Voyages Omra, Hajj Et Culturels.",website_button:"Ouvrir Le Site Web",copy_success:"✓ Copié",copy_iban:"Copier L’IBAN",social_prompt:"Visitez Également Nos Réseaux Sociaux"},
+  nl:{review_title:"Beoordeel Ons",review_text:"Deel Uw Ervaring Met Hisar Europe En Help Onze Toekomstige Gasten",review_button:"Google Review Achterlaten",umrah_title:"Umrah Reizen",umrah_text:"Online Reservering",umrah_button:"Nu Reserveren",hajj_title:"Hadj 2027 Voorinschrijfformulier",hajj_text:"Maak Een Voorinschrijving Aan Voor Beschikbaarheid En Gedetailleerde Informatie",hajj_button:"Inschrijven",bank_title:"Bankgegevens",bank_button:"Bankgegevens Tonen",video_title:"Paspoortgegevens Gids",video_text:"Bereid Uw Paspoortgegevens Correct Voor Voor De Registratie.",video_button:"Gids Bekijken",faq_title:"FAQ",faq_text:"Veelgestelde Vragen",faq_button:"Naar FAQ",faq_q1:"Hoe Kan Ik Mij Inschrijven?",faq_a1:"Via De Aanmeldformulieren Op De Startpagina.",faq_q2:"Wanneer Begint De Reis?",faq_a2:"De Data Worden Na Inschrijving Bekendgemaakt.",website_title:"Onze Officiële Website",website_text:"Bekijk Al Onze Umrah-, Hadj- En Cultuurreizen.",website_button:"Website Openen",copy_success:"✓ Gekopieerd",copy_iban:"IBAN Kopiëren",social_prompt:"Bezoek Ons Ook Op Onze Kanalen"}
 };
 
 const pageLinks={
   default:{
-    umrah:"https://umre.hisareurope.com/",
+    umrah:"https://hisareurope.com/tours?categories=01886c96-c36e-721b-91aa-23f08796c74e",
     hajj:"https://hisareurope.com/hac-on-kayit-formu/",
     website:"https://hisareurope.com/"
   },
   de:{
-    umrah:"https://umre.hisareurope.com/de/umrah-reisen/",
+    umrah:"https://hisareurope.com/tours?categories=01886c96-c36e-721b-91aa-23f08796c74e",
     hajj:"https://hisareurope.com/de/formular-zur-voranmeldung-fuer-den-haddsch/",
     website:"https://hisareurope.com/de/"
   },
   nl:{
-    umrah:"https://umre.hisareurope.com/nl/umrah-reizen/",
+    umrah:"https://hisareurope.com/tours?categories=01886c96-c36e-721b-91aa-23f08796c74e",
     hajj:"https://hisareurope.com/nl/registratieformulier-voor-hadj/",
     website:"https://hisareurope.com/nl/"
   },
   fr:{
-    umrah:"https://umre.hisareurope.com/",
+    umrah:"https://hisareurope.com/tours?categories=01886c96-c36e-721b-91aa-23f08796c74e",
     hajj:"https://hisareurope.com/fr/formulaire-de-pre-inscription-au-hajj/",
     website:"https://hisareurope.com/fr/"
   }
@@ -410,7 +306,9 @@ const socialLinks={
   }
 };
 
-let currentLang = localStorage.getItem("selectedLang") || "de";
+let savedLang=null;try{savedLang=localStorage.getItem("selectedLang");}catch(e){}
+const browserLang=(navigator.language||"de").slice(0,2).toLowerCase();
+let currentLang = savedLang || (translations[browserLang]?browserLang:"de");
 function updatePageLinks(lang){
   const links = {...pageLinks.default, ...(pageLinks[lang] || {})};
   const umrahLink = document.getElementById("umrahLink");
@@ -431,17 +329,22 @@ function updateSocialLinks(lang){
 
 function setLanguage(lang){
   currentLang = lang;
-  localStorage.setItem("selectedLang", lang);
+  try{localStorage.setItem("selectedLang", lang);}catch(e){}
+  document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{
     el.innerText=translations[lang][el.dataset.i18n];
   });
   updatePageLinks(lang);
   const bankImg=document.getElementById("bankImg");
-  if(bankImg) bankImg.src=({de:"odeme-de.png",tr:"odeme-tr.png",fr:"odeme-fr.png",nl:"odeme-nl.png"})[lang]||"odeme-de.png";
+  if(bankImg) bankImg.src=({de:"odeme-de.png",tr:"odeme-tr.png",fr:"odeme-fr.png",nl:"odeme-nl.png",en:"odeme-en.png"})[lang]||"odeme-de.png";
   updateSocialLinks(lang);
-  const select = document.querySelector(".language-switcher select");
-  if (select) select.value = lang;
+  const cur=document.getElementById("langCurrent"),opt=document.querySelector('#langMenu [data-lang="'+lang+'"]');
+  if(cur&&opt) cur.innerHTML=opt.querySelector(".flag").outerHTML+lang.toUpperCase();
+  document.querySelectorAll("#langMenu button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
 }
+function toggleLangMenu(e){e.stopPropagation();document.getElementById("langMenu").classList.toggle("open");}
+function pickLang(l){setLanguage(l);document.getElementById("langMenu").classList.remove("open");}
+document.addEventListener("click",()=>{const m=document.getElementById("langMenu");if(m)m.classList.remove("open");});
 setLanguage(currentLang);
 </script>
 
