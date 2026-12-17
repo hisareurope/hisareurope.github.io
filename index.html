@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#003060">
 <meta property="og:title" content="Hisar Europe Travel">
 <meta property="og:description" content="Umrah · Hajj · Zahlungsinformationen · Kontakt">
-<meta property="og:image" content="https://hisareurope.github.io/logo-icon.png">
+<meta property="og:image" content="https://hisareurope.github.io/logo.png">
 <meta property="og:url" content="https://hisareurope.github.io/">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="logo-icon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -100,6 +100,7 @@ a.button.open .chev{transform:rotate(180deg);}
 .social-icon svg{width:26px;height:26px;}
 .header-logo{width:52px!important;height:52px!important;padding:2px!important;}
 .header-title{font-size:18px!important;}
+.header-logo-box{display:block;width:92px;height:48px;border-radius:12px;background:#fff url(logo.png) center/88px auto no-repeat;flex-shrink:0;}
 /* Renkli ikonlar */
 .header{background:linear-gradient(120deg,#16306f,#1e429b);}
 .card,.card-umrah,.card-hajj,.card-bank,.card-video,.card-website,.card-review,.card-faq,.card-social{border-left-color:#1e429b;}
@@ -119,7 +120,7 @@ a.button.open .chev{transform:rotate(180deg);}
     <span class="faq-back" onclick="backToHome()">←</span>
   </div>
   <div class="header-center" id="headerCenter">
-    <img src="logo-icon.png" class="header-logo" alt="Hisar Europe">
+    <span class="header-logo-box" role="img" aria-label="Hisar Europe"></span>
     <div class="header-title">HISAR EUROPE</div>
   </div>
   <div class="header-right">
@@ -157,14 +158,6 @@ a.button.open .chev{transform:rotate(180deg);}
 <button class="copy-button" onclick="copyIBAN()"><span data-i18n="copy_iban"></span></button>
 <div id="copySuccess" class="copy-success" data-i18n="copy_success">✓ kopiert</div>
 </div>
-</div>
-
-<div class="card card-video">
-<div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg></span><h2 data-i18n="video_title"></h2></div>
-<p data-i18n="video_text"></p>
-<a class="button" href="#" onclick="openVideo();return false;">
-<span data-i18n="video_button"></span>
-</a>
 </div>
 
 <div class="card card-website">
@@ -370,7 +363,7 @@ function setLanguage(lang){
   });
   updatePageLinks(lang);
   const bankImg=document.getElementById("bankImg");
-  if(bankImg) bankImg.src=({de:"odeme-de.png",tr:"odeme-tr.png",fr:"odeme-fr.png",nl:"odeme-nl.png",en:"odeme-en.png"})[lang]||"odeme-de.png";
+  if(bankImg) bankImg.src=({de:"odeme-de.png",tr:"odeme-tr.png",fr:"odeme-fr.png",nl:"odeme-nl.png",en:"en%20-%20UMRAH%20PAYMENTS.png"})[lang]||"odeme-de.png";
   updateSocialLinks(lang);
   const cur=document.getElementById("langCurrent"),opt=document.querySelector('#langMenu [data-lang="'+lang+'"]');
   if(cur&&opt) cur.innerHTML=opt.querySelector(".flag").outerHTML+lang.toUpperCase();
