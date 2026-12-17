@@ -234,7 +234,7 @@ a.button:hover{
 <span data-i18n="bank_button"></span>
 </a>
 <div id="bankContent" class="bank-content" style="display:none;">
-<img src="banka-bilgileri.png" alt="Banka Bilgileri" style="width:100%;border-radius:12px;margin-bottom:12px;">
+<img id="bankImg" src="odeme-de.png" alt="Zahlungsinformationen" style="width:100%;border-radius:12px;margin-bottom:12px;">
 <button class="copy-button" onclick="copyIBAN()" data-i18n="copy_iban"></button>
 <div id="copySuccess" class="copy-success" data-i18n="copy_success">✓ kopiert</div>
 </div>
@@ -318,7 +318,7 @@ function toggleBank(){
   el.style.display=el.style.display==="block"?"none":"block";
 }
 function copyIBAN(){
-  navigator.clipboard.writeText("DE40 5023 4500 0254 5200 01")
+  navigator.clipboard.writeText("DE23370501981900583954")
   .then(()=>{const s=document.getElementById("copySuccess");
   s.innerText = translations[currentLang].copy_success;
   s.style.display="block";setTimeout(()=>s.style.display="none",2000);});
@@ -436,6 +436,8 @@ function setLanguage(lang){
     el.innerText=translations[lang][el.dataset.i18n];
   });
   updatePageLinks(lang);
+  const bankImg=document.getElementById("bankImg");
+  if(bankImg) bankImg.src=({de:"odeme-de.png",tr:"odeme-tr.png",fr:"odeme-fr.png",nl:"odeme-nl.png"})[lang]||"odeme-de.png";
   updateSocialLinks(lang);
   const select = document.querySelector(".language-switcher select");
   if (select) select.value = lang;
