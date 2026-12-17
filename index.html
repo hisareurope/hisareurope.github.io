@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#003060;--blue:#1e429b;--teal:#1ebcb1;--accent:#1f7a5c;--bg:#eef2f7;--text:#0f1f33;--muted:#5b6b80;}
+:root{--navy:#1f4e8c;--blue:#1e429b;--teal:#1ebcb1;--accent:#1f7a5c;--bg:#eef2f7;--text:#0f1f33;--muted:#5b6b80;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:"Poppins",-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;text-align:left;-webkit-tap-highlight-color:transparent;}
 
@@ -79,6 +79,26 @@ a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);
 /* FAQ */
 .faq-item{text-align:left;border-top:1px solid #e5e9f0;padding:14px 0;cursor:pointer;}
 .faq-item p{display:none;margin-top:8px;color:var(--muted);font-size:15px;}
+
+/* Dengeli mavi tonlari */
+.header{background:linear-gradient(120deg,#1f4e8c 0%,#2a5fae 100%);}
+.card-umrah{border-left-color:#2a5fae}.card-umrah a.button{background:#2a5fae}
+.card-hajj{border-left-color:#1e429b}.card-hajj a.button{background:#1e429b}
+.card-bank{border-left-color:#2c6fb3}.card-bank .copy-button{background:#2c6fb3}
+.card-video{border-left-color:#4058a8}.card-video a.button{background:#4058a8}
+.card-website{border-left-color:#1f4e8c}.card-website a.button{background:#1f4e8c}
+.card-review{border-left-color:#3a80c2}.card-review a.button{background:#3a80c2}
+.card-faq{border-left-color:#4b67a0}.card-faq a.button{background:#4b67a0}
+.card-social{border-left-color:#8aaedb}
+a.button,.copy-button{box-shadow:0 4px 12px rgba(31,78,140,.18);}
+
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.card-head h2{margin:0;}
+.ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#eaf0fa;}
+.ico svg{width:22px;height:22px;fill:none;stroke:#1f4e8c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.chev{transition:transform .2s;display:inline-block;}
+a.button.open .chev{transform:rotate(180deg);}
+.bank-content{margin-top:12px;}
 </style>
 </head>
 
@@ -105,7 +125,7 @@ a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);
 <div class="container home" id="homeView">
 
 <div class="card card-umrah">
-<h2 data-i18n="umrah_title"></h2>
+<div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 13l18-8-6 16-3-6-6-2z"/></svg></span><h2 data-i18n="umrah_title"></h2></div>
 <p data-i18n="umrah_text"></p>
 <a id="umrahLink" class="button" href="https://hisareurope.com/tours?categories=01886c96-c36e-721b-91aa-23f08796c74e" target="_blank">
 <span data-i18n="umrah_button"></span>
@@ -113,7 +133,7 @@ a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);
 </div>
 
 <div class="card card-hajj">
-<h2 data-i18n="hajj_title"></h2>
+<div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><h2 data-i18n="hajj_title"></h2></div>
 <p data-i18n="hajj_text"></p>
 <a id="hajjLink" class="button" href="https://hisareurope.com/hac-on-kayit-formu/" target="_blank">
 <span data-i18n="hajj_button"></span>
@@ -121,14 +141,17 @@ a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);
 </div>
 
 <div class="card card-bank">
-<h2 data-i18n="bank_title"></h2>
+<div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><h2 data-i18n="bank_title"></h2></div>
+<a class="button" href="#" onclick="toggleBank(this);return false;"><span data-i18n="bank_button"></span><span class="chev">▾</span></a>
+<div id="bankContent" class="bank-content" style="display:none;">
 <img id="bankImg" class="bank-img" src="odeme-de.png" alt="Hisar Europe – IBAN / QR" width="1200" height="800">
 <button class="copy-button" onclick="copyIBAN()"><span data-i18n="copy_iban"></span></button>
 <div id="copySuccess" class="copy-success" data-i18n="copy_success">✓ kopiert</div>
 </div>
+</div>
 
 <div class="card card-video">
-<h2 data-i18n="video_title"></h2>
+<div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg></span><h2 data-i18n="video_title"></h2></div>
 <p data-i18n="video_text"></p>
 <a class="button" href="#" onclick="openVideo();return false;">
 <span data-i18n="video_button"></span>
@@ -136,7 +159,7 @@ a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);
 </div>
 
 <div class="card card-website">
-<h2 data-i18n="website_title"></h2>
+<div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><h2 data-i18n="website_title"></h2></div>
 <p data-i18n="website_text"></p>
 <a id="websiteLink" class="button" href="https://hisareurope.com/" target="_blank">
 <span data-i18n="website_button"></span>
@@ -144,7 +167,7 @@ a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);
 </div>
 
 <div class="card card-review">
-<h2 data-i18n="review_title"></h2>
+<div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><h2 data-i18n="review_title"></h2></div>
 <p data-i18n="review_text"></p>
 <a class="button" href="#" onclick="openGoogleMaps(event)">
 ⭐ <span data-i18n="review_button"></span>
@@ -152,7 +175,7 @@ a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);
 </div>
 
 <div class="card card-faq">
-<h2 data-i18n="faq_title"></h2>
+<div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg></span><h2 data-i18n="faq_title"></h2></div>
 <p data-i18n="faq_text"></p>
 <a class="button" href="faq.html" data-i18n="faq_button"></a>
 </div>
@@ -209,9 +232,11 @@ function toggleFaq(el){
   const p=el.querySelector("p");
   p.style.display=p.style.display==="block"?"none":"block";
 }
-function toggleBank(){
+function toggleBank(btn){
   const el=document.getElementById("bankContent");
-  el.style.display=el.style.display==="block"?"none":"block";
+  const open=el.style.display!=="block";
+  el.style.display=open?"block":"none";
+  if(btn) btn.classList.toggle("open",open);
 }
 function copyIBAN(){
   navigator.clipboard.writeText("DE23370501981900583954")
