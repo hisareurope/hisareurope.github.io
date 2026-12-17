@@ -101,6 +101,14 @@ a.button.open .chev{transform:rotate(180deg);}
 .header-logo{width:52px!important;height:52px!important;padding:2px!important;}
 .header-title{font-size:18px!important;}
 .header-logo-box{display:block;width:92px;height:48px;border-radius:12px;background:#fff url(logo.png) center/88px auto no-repeat;flex-shrink:0;}
+.header{gap:8px;}
+.header-center{min-width:0;}
+.header-right{flex-shrink:0;}
+@media (max-width:420px){
+  .header-title{font-size:15px!important;letter-spacing:0;}
+  .header-logo-box{width:80px;height:42px;background-size:76px auto;}
+}
+@media (max-width:350px){ .header-title{display:none;} }
 /* Renkli ikonlar */
 .header{background:linear-gradient(120deg,#16306f,#1e429b);}
 .card,.card-umrah,.card-hajj,.card-bank,.card-video,.card-website,.card-review,.card-faq,.card-social{border-left-color:#1e429b;}
