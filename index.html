@@ -80,17 +80,6 @@ a.button:active,.copy-button:active{transform:scale(.98);background:var(--blue);
 .faq-item{text-align:left;border-top:1px solid #e5e9f0;padding:14px 0;cursor:pointer;}
 .faq-item p{display:none;margin-top:8px;color:var(--muted);font-size:15px;}
 
-/* Dengeli mavi tonlari */
-.header{background:linear-gradient(120deg,#1f4e8c 0%,#2a5fae 100%);}
-.card-umrah{border-left-color:#2a5fae}.card-umrah a.button{background:#2a5fae}
-.card-hajj{border-left-color:#1e429b}.card-hajj a.button{background:#1e429b}
-.card-bank{border-left-color:#2c6fb3}.card-bank .copy-button{background:#2c6fb3}
-.card-video{border-left-color:#4058a8}.card-video a.button{background:#4058a8}
-.card-website{border-left-color:#1f4e8c}.card-website a.button{background:#1f4e8c}
-.card-review{border-left-color:#3a80c2}.card-review a.button{background:#3a80c2}
-.card-faq{border-left-color:#4b67a0}.card-faq a.button{background:#4b67a0}
-.card-social{border-left-color:#8aaedb}
-a.button,.copy-button{box-shadow:0 4px 12px rgba(31,78,140,.18);}
 
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
 .card-head h2{margin:0;}
@@ -99,6 +88,23 @@ a.button,.copy-button{box-shadow:0 4px 12px rgba(31,78,140,.18);}
 .chev{transition:transform .2s;display:inline-block;}
 a.button.open .chev{transform:rotate(180deg);}
 .bank-content{margin-top:12px;}
+.header{padding:10px 14px;}
+.header-logo{width:40px;height:40px;}
+.header-title{font-size:17px;}
+.lang-current{padding:6px 8px;gap:6px;font-size:14px;border-radius:10px;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25);}
+.lang-current::after{border-width:4px;margin-top:4px;}
+.lang-current .flag{width:22px;height:15px;}
+.socials{flex-wrap:nowrap;gap:12px;}
+.social-icon{width:52px;height:52px;}
+.social-icon svg{width:26px;height:26px;}
+/* Renkli ikonlar */
+.header{background:linear-gradient(120deg,#16306f,#1e429b);}
+.card,.card-umrah,.card-hajj,.card-bank,.card-video,.card-website,.card-review,.card-faq,.card-social{border-left-color:#1e429b;}
+.card a.button,.card .copy-button{background:#1e429b;box-shadow:0 4px 12px rgba(30,66,155,.22);}
+
+.ico svg{stroke:#fff;}
+.card-umrah .ico{background:#1f7a5c}.card-hajj .ico{background:#b8862b}.card-bank .ico{background:#2f6fd6}
+.card-video .ico{background:#7c4dbd}.card-website .ico{background:#0e8fb3}.card-review .ico{background:#e08a1e}.card-faq .ico{background:#5b6f8f}
 </style>
 </head>
 
@@ -106,7 +112,7 @@ a.button.open .chev{transform:rotate(180deg);}
 
 <!-- HEADER -->
 <div class="header" id="mainHeader">
-  <div class="header-left" id="headerLeft" style="visibility:hidden;"> 
+  <div class="header-left" id="headerLeft" style="display:none;"> 
     <span class="faq-back" onclick="backToHome()">←</span>
   </div>
   <div class="header-center" id="headerCenter">
